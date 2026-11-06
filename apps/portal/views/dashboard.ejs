@@ -1,0 +1,39 @@
+<%- include('partials/header') %>
+
+<h1>Dashboard</h1>
+
+<div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin: 20px 0;">
+  <div class="card">
+    <p style="color:#5a6472; margin:0; font-size:.9rem;">Total Leads</p>
+    <p style="font-size:2rem; font-weight:700; color:#0f2540; margin:8px 0 0;"><%= total %></p>
+  </div>
+  <div class="card">
+    <p style="color:#5a6472; margin:0; font-size:.9rem;">New Leads</p>
+    <p style="font-size:2rem; font-weight:700; color:#e8772e; margin:8px 0 0;"><%= newLeads %></p>
+  </div>
+</div>
+
+<h2 style="margin-top:32px;">Recent Activity</h2>
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Email</th><th>Service</th><th>Status</th><th>When</th></tr>
+  </thead>
+  <tbody>
+    <% if (recent.length === 0) { %>
+      <tr><td colspan="5" style="text-align:center; color:#5a6472;">No leads yet.</td></tr>
+    <% } %>
+    <% recent.forEach(l => { %>
+      <tr>
+        <td><%= l.name %></td>
+        <td><%= l.email %></td>
+        <td><%= l.service_interest %></td>
+        <td><span class="badge badge-<%= l.status %>"><%= l.status %></span></td>
+        <td><%= new Date(l.created_at).toLocaleString() %></td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<a href="/leads" class="btn" style="margin-top:16px; display:inline-block;">View all leads →</a>
+
+<%- include('partials/footer') %>

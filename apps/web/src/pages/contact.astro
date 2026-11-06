@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Contact">
+  <div class="container hero">
+    <h1>Book a free 15-minute call</h1>
+    <p class="lead">Tell us what's not working. We'll tell you plainly if we can help.</p>
+        <p class="lead">
+      Or reach us directly:<br />
+      📞 <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a><br />
+      ✉️ <a href={`mailto:${site.email}`}>{site.email}</a><br />
+      💬 <a href={`https://wa.me/${site.phone.replace('+','')}?text=Hi%20PlainTech%2C%20I%27d%20like%20to%20book%20a%20free%2015-minute%20call.`} target="_blank" rel="noopener">Chat on WhatsApp</a>
+    </p>
+  </div>
+
+  <section class="container" style="max-width: 640px;">
+    <form id="lead-form">
+      <div class="form-field">
+        <label for="name">Your name *</label>
+        <input type="text" id="name" name="name" required />
+      </div>
+      <div class="form-field">
+        <label for="email">Email *</label>
+        <input type="email" id="email" name="email" required />
+      </div>
+      <div class="form-field">
+        <label for="phone">Phone</label>
+        <input type="tel" id="phone" name="phone" />
+      </div>
+      <div class="form-field">
+        <label for="service">What do you need? *</label>
+        <select id="service" name="service_interest" required>
+          <option value="">Choose one</option>
+          <option value="it_support">IT support</option>
+          <option value="website">Website or automation</option>
+          <option value="training">Staff training</option>
+          <option value="security">Security checkup</option>
+          <option value="connectivity">Internet or phones</option>
+          <option value="other">Not sure yet</option>
+        </select>
+      </div>
+      <div class="form-field">
+        <label for="message">What's not working? (optional)</label>
+        <textarea id="message" name="message"></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Send message</button>
+      <p id="form-status" style="margin-top: 16px;"></p>
+    </form>
+  </section>
+
+  <script>
+    const form = document.getElementById('lead-form');
+    const status = document.getElementById('form-status');
+
+    form?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      status.textContent = 'Sending...';
+      const data = Object.fromEntries(new FormData(form));
+
+      try {
+        const res = await fetch('/api/leads', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (res.ok) {
+          window.location.href = '/thank-you';
+        } else {
+          const err = await res.json().catch(() => ({}));
+          status.textContent = err.message || 'Something went wrong. Please email us directly.';
+        }
+      } catch {
+        status.textContent = 'Network error. Please try again or email us directly.';
+      }
+    });
+  </script>
+</BaseLayout>

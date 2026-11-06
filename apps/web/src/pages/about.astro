@@ -1,0 +1,21 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="About" description="PlainTech Co. is a new, independent IT services business in Kenya, founded by Vincent Mulonzi. Plain language, fixed written quotes.">
+  <div class="container hero">
+    <h1>About {site.name}</h1>
+    <p class="lead">
+      {site.name} is a new, independent IT services business. We started it because
+      small businesses keep getting sold tech they don't understand, at prices they
+      can't question. We do the opposite: plain language, fixed written quotes, one
+      number to call. We're small on purpose — you deal with the person doing the work.
+    </p>
+    <p class="lead">
+      We're early in our journey. No big client list yet, no badges on the wall. What we
+      offer is focus, honesty, and work we're willing to stand behind. If that's what
+      you want from a tech partner, we'd like to help.
+    </p>
+    <p class="lead">Founded by {site.founder}.</p>
+  </div>
+</BaseLayout>

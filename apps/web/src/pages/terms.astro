@@ -1,0 +1,36 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout title="Terms of Service" description="PlainTech Co. terms of service in plain language.">
+  <div class="container hero">
+    <h1>Terms of Service</h1>
+    <p class="lead">Short, plain, and fair. If anything is unclear, ask us.</p>
+  </div>
+
+  <section class="container" style="max-width: 760px;">
+    <h3>Quotes</h3>
+    <p>Every job gets a fixed written quote before work starts. Quotes are valid for 30 days.</p>
+
+    <h3>Payment</h3>
+    <p>Unless agreed otherwise in writing: 50% on quote approval, 50% on completion. Monthly plans are billed monthly in advance.</p>
+
+    <h3>Scope changes</h3>
+    <p>If the scope changes mid-job, we'll pause, explain the change, and issue a revised quote. We won't proceed until you approve.</p>
+
+    <h3>What's not included</h3>
+    <p>Unless written into the quote: hardware, third-party software licenses, ISP fees, and travel outside [Town].</p>
+
+    <h3>Cancellation</h3>
+    <p>Monthly plans can be cancelled with 30 days' written notice. Project work can be cancelled at any time; you pay for work done up to that point.</p>
+
+    <h3>Liability</h3>
+    <p>We do our best work, but we're not liable for indirect losses, lost profits, or issues caused by third-party providers. Our total liability for any job is limited to the amount you paid for that job.</p>
+
+    <h3>Your data</h3>
+    <p>We handle your data as described in our <a href="/privacy">Privacy Policy</a>.</p>
+
+    <h3>Contact</h3>
+    <p>Questions? Email <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</BaseLayout>

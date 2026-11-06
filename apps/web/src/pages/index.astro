@@ -1,0 +1,142 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../data/site';
+---
+<BaseLayout>
+  <!-- HERO -->
+  <div class="container hero">
+    <h1>Tech that just works.</h1>
+    <p class="lead">
+      We handle IT support, websites, staff training, security checkups, and
+      connectivity for small businesses. We're a new company — so we work harder,
+      explain things plainly, and never hide behind jargon.
+    </p>
+    <p style="color: #5a6472; font-size: 0.95rem; margin-top: 20px;">
+      ✓ Free 15-minute call &nbsp;·&nbsp; ✓ Fixed written quotes &nbsp;·&nbsp; ✓ Reply within one business day &nbsp;·&nbsp; ✓ No contracts
+    </p>
+  </div>
+
+  <!-- WHAT WE DO -->
+  <section class="container">
+    <h2>Five things we do. All of them, plainly.</h2>
+    <div class="grid grid-3">
+      <a class="card" href="/services/it-support">
+        <h3>PlainCare — IT Support</h3>
+        <p>Computers, Wi-Fi, email, backups, and updates — supported for one flat monthly price.</p>
+      </a>
+      <a class="card" href="/services/websites">
+        <h3>PlainSites — Websites & Automation</h3>
+        <p>Fast websites with booking and payments built in, plus automations that remove busywork.</p>
+      </a>
+      <a class="card" href="/services/training">
+        <h3>PlainTraining — Staff Training</h3>
+        <p>Short, practical sessions on the tools your team actually uses every day.</p>
+      </a>
+      <a class="card" href="/services/security">
+        <h3>PlainCheck — Security Checkup</h3>
+        <p>A fixed-price checkup with a plain report of the top things to fix first.</p>
+      </a>
+      <a class="card" href="/services/connectivity">
+        <h3>PlainConnect — Internet & Phones</h3>
+        <p>We help you choose and set up the right providers — and you still call us first.</p>
+      </a>
+      <a class="card" href="/contact">
+        <h3>Not sure what you need?</h3>
+        <p>Book a free 15-minute call. We'll tell you plainly if we can help.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- WHICH SERVICE -->
+  <section class="container">
+    <h2>Which service fits you?</h2>
+    <table style="width:100%; border-collapse: collapse; background:#fff; border:1px solid #e3e8ee; border-radius:10px; overflow:hidden;">
+      <thead>
+        <tr>
+          <th style="text-align:left; padding:12px; background:#f5f7fa; color:#0f2540;">If you need...</th>
+          <th style="text-align:left; padding:12px; background:#f5f7fa; color:#0f2540;">Choose</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td style="padding:12px; border-top:1px solid #e3e8ee;">Computers fixed, emails working, backups safe</td><td style="padding:12px; border-top:1px solid #e3e8ee;"><a href="/services/it-support">PlainCare — IT Support</a></td></tr>
+        <tr><td style="padding:12px; border-top:1px solid #e3e8ee;">A website that books customers automatically</td><td style="padding:12px; border-top:1px solid #e3e8ee;"><a href="/services/websites">PlainSites</a></td></tr>
+        <tr><td style="padding:12px; border-top:1px solid #e3e8ee;">Staff who keep clicking bad links</td><td style="padding:12px; border-top:1px solid #e3e8ee;"><a href="/services/training">PlainTraining</a></td></tr>
+        <tr><td style="padding:12px; border-top:1px solid #e3e8ee;">"Are we safe?" answered plainly</td><td style="padding:12px; border-top:1px solid #e3e8ee;"><a href="/services/security">PlainCheck</a></td></tr>
+        <tr><td style="padding:12px; border-top:1px solid #e3e8ee;">Slow internet and messy phones</td><td style="padding:12px; border-top:1px solid #e3e8ee;"><a href="/services/connectivity">PlainConnect</a></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- WHO WE HELP -->
+  <section class="container">
+    <h2>Who we help</h2>
+    <p style="color: #5a6472; max-width: 720px;">We work with small businesses that don't have an IT department — and don't want the cost of one.</p>
+    <div class="grid grid-3" style="margin-top: 20px;">
+      <div class="card">🏪 <strong>Retail shops</strong><p>POS support, Wi-Fi, backups, and staff training.</p></div>
+      <div class="card">🦷 <strong>Clinics and dentists</strong><p>Patient data backup, secure Wi-Fi, safe email habits.</p></div>
+      <div class="card">⚖️ <strong>Law firms</strong><p>Document backups, secure access, and plain security checkups.</p></div>
+      <div class="card">🏫 <strong>Schools and tutors</strong><p>Wi-Fi, devices, and staff training on the tools they use.</p></div>
+      <div class="card">🍽️ <strong>Restaurants</strong><p>Online ordering, booking sites, and network setup.</p></div>
+      <div class="card">🏋️ <strong>Gyms and studios</strong><p>Membership sites with payments, plus staff training.</p></div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="container">
+    <h2>How it works</h2>
+    <div class="grid grid-3">
+      <div class="card"><h3>1 — Free 15-minute call</h3><p>Tell us what's annoying you. We'll tell you plainly if we can help.</p></div>
+      <div class="card"><h3>2 — Fixed written quote</h3><p>One clear price in writing. You say yes or no. No pressure.</p></div>
+      <div class="card"><h3>3 — We do the work</h3><p>We fix, build, train, or check — and explain what we did in plain English.</p></div>
+    </div>
+  </section>
+
+  <!-- HONESTY -->
+  <section class="container">
+    <h2>Straight about where we are.</h2>
+    <ul>
+      <li><strong>We're a new, independent business.</strong> You deal directly with the person doing the work — no call centres.</li>
+      <li><strong>No certifications or registration claims.</strong> We list the tools and skills we actually use on each service page. If a job needs a licensed specialist, we'll say so and point you to a partner.</li>
+      <li><strong>Fixed written quotes.</strong> You approve the scope and the quote before we start.</li>
+      <li><strong>References on request.</strong> Ask for a pilot client we've helped and we'll connect you.</li>
+    </ul>
+  </section>
+
+  <!-- FAQ PREVIEW -->
+  <section class="container">
+    <h2>Common questions</h2>
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>Do I have to sign a long contract?</h3>
+        <p>No. Monthly plans are month-to-month. Cancel with 30 days' notice.</p>
+      </div>
+      <div class="card">
+        <h3>Are you a big company?</h3>
+        <p>No. We're a new, independent business. You deal directly with the founder.</p>
+      </div>
+      <div class="card">
+        <h3>Do you have certifications?</h3>
+        <p>Not yet — and we won't pretend we do. We list what we actually use.</p>
+      </div>
+    </div>
+    <p style="margin-top: 20px;"><a href="/faq">See all FAQs →</a></p>
+  </section>
+
+  <!-- WHAT CLIENTS SAY (honest placeholder) -->
+  <section class="container">
+    <h2>What clients say</h2>
+    <div class="card" style="max-width: 720px;">
+      <p style="color: #5a6472; margin: 0;">
+        We're a new company, so this section is intentionally empty — we won't
+        invent reviews. As our first clients come on board, their honest words
+        will appear here. Want to be one of them? Use the orange button at the top of the page.
+      </p>
+    </div>
+  </section>
+
+  <!-- FINAL CTA (text only, no button) -->
+  <section class="container" style="text-align:center;">
+    <h2>Let's make your tech plain and simple.</h2>
+    <p>Use the orange "Book a free call" button at the top of the page. No sales pitch — just a plain conversation about what's not working.</p>
+  </section>
+</BaseLayout>

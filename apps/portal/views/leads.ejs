@@ -1,0 +1,51 @@
+<%- include('partials/header') %>
+
+<h1>Leads</h1>
+
+<div style="margin: 20px 0;">
+  <a href="/leads" class="tab <%= currentStatus === 'all' ? 'active' : '' %>">All</a>
+  <a href="/leads?status=new" class="tab <%= currentStatus === 'new' ? 'active' : '' %>">New</a>
+  <a href="/leads?status=contacted" class="tab <%= currentStatus === 'contacted' ? 'active' : '' %>">Contacted</a>
+  <a href="/leads?status=quoted" class="tab <%= currentStatus === 'quoted' ? 'active' : '' %>">Quoted</a>
+  <a href="/leads?status=won" class="tab <%= currentStatus === 'won' ? 'active' : '' %>">Won</a>
+  <a href="/leads?status=lost" class="tab <%= currentStatus === 'lost' ? 'active' : '' %>">Lost</a>
+</div>
+
+<table class="table">
+  <thead>
+    <tr><th>Name</th><th>Email</th><th>Phone</th><th>Service</th><th>Message</th><th>Status</th><th>Actions</th></tr>
+  </thead>
+  <tbody>
+    <% if (leads.length === 0) { %>
+      <tr><td colspan="7" style="text-align:center; color:#5a6472;">No leads.</td></tr>
+    <% } %>
+    <% leads.forEach(l => { %>
+      <tr>
+        <td><%= l.name %></td>
+        <td><a href="mailto:<%= l.email %>"><%= l.email %></a></td>
+        <td><%= l.phone || '—' %></td>
+        <td><%= l.service_interest %></td>
+        <td style="max-width:280px;"><%= l.message || '—' %></td>
+        <td><span class="badge badge-<%= l.status %>"><%= l.status %></span></td>
+        <td>
+          <div style="display:flex; gap:6px; align-items:center;">
+            <form method="POST" action="/leads/<%= l.id %>/status" style="display:flex; gap:6px; margin:0;">
+              <select name="status" style="padding:4px; border-radius:6px; border:1px solid #e3e8ee;">
+                <% ['new','contacted','quoted','won','lost'].forEach(s => { %>
+                  <option value="<%= s %>" <%= l.status === s ? 'selected' : '' %>><%= s %></option>
+                <% }) %>
+              </select>
+              <button type="submit" class="btn btn-small">Save</button>
+            </form>
+            <form method="POST" action="/leads/<%= l.id %>/delete" style="margin:0;"
+                  onsubmit="return confirm('Delete this lead? This cannot be undone.');">
+              <button type="submit" class="btn btn-small btn-danger">Delete</button>
+            </form>
+          </div>
+        </td>
+      </tr>
+    <% }) %>
+  </tbody>
+</table>
+
+<%- include('partials/footer') %>

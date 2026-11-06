@@ -1,0 +1,207 @@
+---
+import { site } from '../data/site';
+
+const { title = site.name, description = site.description } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content={description} />
+    <title>{title} · {site.name}</title>
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={`${Astro.site}og-image.png`} />
+    <meta property="og:url" content={Astro.url} />
+    <meta name="twitter:card" content="summary_large_image" />
+  </head>
+  <body>
+    <div class="topbar">
+      <span>📞 <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></span>
+      <a href="/contact" class="topbar-cta">Book a free call</a>
+    </div>
+
+    <header class="site-header">
+      <a href="/" class="brand">{site.name}</a>
+      <nav>
+        <a href="/">Home</a>
+        <div class="dropdown">
+          <button class="dropdown-toggle" type="button">Services ▾</button>
+          <div class="dropdown-menu">
+            <a href="/services/it-support">PlainCare — IT Support</a>
+            <a href="/services/websites">PlainSites — Websites & Automation</a>
+            <a href="/services/training">PlainTraining — Staff Training</a>
+            <a href="/services/security">PlainCheck — Security Checkup</a>
+            <a href="/services/connectivity">PlainConnect — Internet & Phones</a>
+          </div>
+        </div>
+        <a href="/faq">FAQ</a>
+        <a href="/how-we-quote">How We Quote</a>
+        <a href="/contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>{site.name}</strong>
+        <p>{site.tagline}</p>
+        <p>Founder: {site.founder}</p>
+      </div>
+      <div>
+        <p>📍 {site.location}</p>
+        <p>📞 <a href={`tel:${site.phone}`}>{site.phoneDisplay}</a></p>
+        <p>✉️ <a href={`mailto:${site.email}`}>{site.email}</a></p>
+        <p>💬 <a href={`https://wa.me/${site.phone.replace('+','')}`} target="_blank" rel="noopener">WhatsApp</a></p>
+        <p>🌐 {site.domain}</p>
+      </div>
+      <div>
+        <p>PlainCare · PlainSites · PlainTraining · PlainCheck · PlainConnect</p>
+        <p><a href="/privacy">Privacy</a> · <a href="/terms">Terms</a> · <a href="/faq">FAQ</a></p>
+        <p>© {new Date().getFullYear()} {site.name}. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <a href={`https://wa.me/${site.phone.replace('+','')}?text=Hi%20PlainTech%2C%20I%27d%20like%20to%20book%20a%20free%2015-minute%20call.`}
+       class="wa-float" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+      💬
+    </a>
+
+    <style is:global>
+      :root {
+        --navy: #0f2540;
+        --accent: #e8772e;
+        --ink: #1a1a1a;
+        --muted: #5a6472;
+        --bg: #ffffff;
+        --soft: #f5f7fa;
+        --line: #e3e8ee;
+        --radius: 10px;
+        --max: 1080px;
+      }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0;
+        font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+        color: var(--ink);
+        background: var(--bg);
+        line-height: 1.6;
+      }
+      a { color: var(--navy); }
+      .container { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+      /* Top bar */
+      .topbar {
+        background: var(--navy); color: #fff;
+        display: flex; justify-content: space-between; align-items: center;
+        padding: 8px 24px; font-size: 0.9rem;
+      }
+      .topbar a { color: #fff; text-decoration: none; }
+      .topbar a:hover { color: var(--accent); }
+      .topbar-cta {
+        background: var(--accent); color: #fff !important;
+        padding: 6px 14px; border-radius: 6px; font-weight: 600;
+      }
+      .topbar-cta:hover { background: #d0661f; }
+
+      /* Header + nav */
+      .site-header {
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 16px 24px; border-bottom: 1px solid var(--line);
+        position: sticky; top: 0; background: #fff; z-index: 10;
+        flex-wrap: wrap; gap: 12px;
+      }
+      .brand { font-weight: 700; color: var(--navy); text-decoration: none; font-size: 1.1rem; }
+      .site-header nav { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; }
+      .site-header nav > a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+      .site-header nav > a:hover { color: var(--navy); }
+
+      /* Dropdown */
+      .dropdown { position: relative; display: inline-block; }
+      .dropdown-toggle {
+        background: none; border: none; color: var(--muted);
+        font: inherit; font-size: 0.95rem; cursor: pointer;
+        padding: 0; display: inline-flex; align-items: center; gap: 4px;
+      }
+      .dropdown-toggle:hover { color: var(--navy); }
+      .dropdown-menu {
+        display: none; position: absolute; top: 100%; left: 0;
+        background: #fff; border: 1px solid var(--line); border-radius: 8px;
+        box-shadow: 0 6px 20px rgba(0,0,0,.08); min-width: 280px;
+        z-index: 50; padding: 8px 0; margin-top: 8px;
+      }
+      .dropdown-menu a {
+        display: block; padding: 10px 16px; color: var(--muted);
+        text-decoration: none; font-size: 0.9rem; white-space: nowrap;
+      }
+      .dropdown-menu a:hover { background: var(--soft); color: var(--navy); }
+      .dropdown:hover .dropdown-menu,
+      .dropdown:focus-within .dropdown-menu { display: block; }
+
+      /* Footer */
+      .site-footer {
+        margin-top: 80px; padding: 40px 24px;
+        background: var(--soft); border-top: 1px solid var(--line);
+        display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 24px; font-size: 0.9rem; color: var(--muted);
+      }
+      .site-footer strong { color: var(--navy); }
+
+      /* Content */
+      .hero { padding: 80px 0 60px; }
+      .hero h1 { font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; color: var(--navy); margin: 0 0 20px; }
+      .hero p.lead { font-size: 1.2rem; color: var(--muted); max-width: 720px; }
+      .btn {
+        display: inline-block; padding: 12px 20px; border-radius: 8px;
+        text-decoration: none; font-weight: 600; margin-right: 12px; margin-top: 8px;
+        border: none; cursor: pointer; font-size: 1rem;
+      }
+      .btn-primary { background: var(--accent); color: #fff; }
+      .btn-secondary { background: var(--navy); color: #fff; }
+      .btn-outline { border: 2px solid var(--navy); color: var(--navy); background: transparent; }
+
+      section { padding: 48px 0; }
+      h2 { color: var(--navy); font-size: clamp(1.5rem, 3vw, 2rem); margin-bottom: 16px; }
+      h3 { color: var(--navy); margin-top: 0; }
+
+      .grid { display: grid; gap: 20px; }
+      .grid-3 { grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+      .card {
+        border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 22px; background: #fff; text-decoration: none; color: inherit;
+        display: block;
+      }
+      .card:hover { border-color: var(--accent); }
+      .card p { color: var(--muted); }
+
+      .form-field { margin-bottom: 16px; display: flex; flex-direction: column; }
+      .form-field label { font-weight: 600; margin-bottom: 6px; font-size: 0.95rem; }
+      .form-field input, .form-field select, .form-field textarea {
+        padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px;
+        font: inherit; background: #fff;
+      }
+      .form-field textarea { min-height: 120px; resize: vertical; }
+      ul { padding-left: 1.2rem; }
+      li { margin-bottom: 8px; }
+
+      /* WhatsApp float */
+      .wa-float {
+        position: fixed; bottom: 24px; right: 24px;
+        width: 56px; height: 56px; border-radius: 50%;
+        background: #25d366; color: #fff; font-size: 1.6rem;
+        display: flex; align-items: center; justify-content: center;
+        text-decoration: none; box-shadow: 0 4px 16px rgba(0,0,0,.2);
+        z-index: 100;
+      }
+      .wa-float:hover { background: #1ebe5b; }
+    </style>
+  </body>
+</html>
