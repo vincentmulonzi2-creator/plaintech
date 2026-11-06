@@ -2,7 +2,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 export default defineConfig({
-  site: 'https://plaintech.co.ke',
+  site: 'https://plaintechco.netlify.app',
   integrations: [sitemap()],
   output: 'static',
   vite: {
